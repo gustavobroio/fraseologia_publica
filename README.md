@@ -3,8 +3,6 @@
 **Gerador de logs padronizados para atendimento de Field Service** — construído com HTML, CSS e JavaScript puro, sem frameworks e sem build.
 
 ![Status do Projeto](https://img.shields.io/badge/status-vers%C3%A3o%20est%C3%A1vel-brightgreen)
-![Versão](https://img.shields.io/badge/vers%C3%A3o-2.2-blue)
-![License](https://img.shields.io/badge/license-MIT-red)
 
 ---
 
