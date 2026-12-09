@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" role="img" aria-label="Fraseologia">
+  <!-- Marca neutra do Fraseologia: balao de fala + letra F -->
+  <rect x="2" y="2" width="36" height="31" rx="6.5" fill="#CE161D"/>
+  <path d="M 8.8 32.4 L 8.8 38 L 15.5 32.4 Z" fill="#CE161D"/>
+  <text x="20" y="24" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#FFFFFF" text-anchor="middle">F</text>
+</svg>

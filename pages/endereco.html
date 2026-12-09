@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fraseologia - Endereço e CNPJ</title>
+
+  <!-- Tema anti-flash: precisa executar ANTES do CSS ser aplicado -->
+  <script src="../js/theme.js"></script>
+
+  <link rel="icon" type="image/x-icon" href="../assets/images/favicon.ico">
+  <link rel="stylesheet" href="../css/style.css">
+
+</head>
+
+<body>
+<div class="container">
+
+  <!-- HEADER (topo + menu) carregado dinamicamente -->
+  <div id="header-placeholder"></div>
+
+  <!-- CONTEÚDO ESPECÍFICO DA PÁGINA -->
+  <div class="card">
+    <h1>Endereço e CNPJ</h1>
+    <p>Selecione a localidade desejada para obter o endereço completo e CNPJ.</p>
+    <div class="dica">
+      💡 As informações são geradas automaticamente com base na localidade escolhida.
+      Os dados abaixo são exemplos genéricos — adapte as localidades às unidades da sua organização.
+    </div>
+    <hr>
+
+    <div class="form-grid">
+      <div class="form-group">
+        <label>📍 Localidade</label>
+        <select id="localidade">
+          <option value="Unidade A — endereço principal
+Avenida Exemplo, 1500
+Bairro: Centro
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isenta">
+            Unidade A (exemplo)
+          </option>
+
+          <option value="Unidade B — endereço secundário
+Rua Demonstração, 360
+Bairro: Jardim Industrial
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isento">
+            Unidade B (exemplo)
+          </option>
+
+          <option value="Unidade C
+Avenida Genérica, 1024 — Vila Nova
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isento">
+            Unidade C (exemplo)
+          </option>
+
+          <option value="Unidade D
+Quadra Exemplar, 02, Bloco C, 4º andar
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isento">
+            Unidade D (exemplo)
+          </option>
+
+          <option value="Unidade E
+Rua Amostra, 231, 2º andar
+Bairro: Ilha Central
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isento">
+            Unidade E (exemplo)
+          </option>
+
+          <option value="Unidade F
+Alameda Ilustrativa, 132 — Salas 1101 e 1102
+Cidade: Cidade Exemplo
+Estado: UF
+CEP: 00000-000
+CNPJ: 00.000.000/0001-00
+IE: Isento">
+            Unidade F (exemplo)
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button class="btn btn-primary" onclick="gerarLog()">📋 Gerar Log</button>
+      <button class="btn btn-secondary" onclick="copiarLog()">📄 Copiar Log</button>
+      <button class="btn btn-secondary" onclick="limparFormulario()">🗑️ Limpar</button>
+    </div>
+  </div>
+
+  <!-- LOG -->
+  <div class="card">
+    <h3>📝 Log gerado (copie e cole no chamado)</h3>
+    <div class="log-preview" id="Log">
+      Clique em "Gerar Log" para começar
+    </div>
+  </div>
+
+  <!-- FOOTER carregado dinamicamente -->
+  <div id="footer-placeholder"></div>
+
+</div>
+
+<!-- DARK MODE -->
+<button id="darkModeToggle"
+        class="btn-toggle-dark-fixed"
+        onclick="toggleDarkMode()">
+  🌙 Dark Mode
+</button>
+
+<script src="../js/main.js"></script>
+<script src="../js/components.js"></script>
+
+<script>
+window.gerarLog = function() {
+  if (!validarCamposObrigatorios()) return;
+
+  const localidade = document.getElementById('localidade').value;
+
+  if (!localidade) {
+    mostrarToast('⚠️ Selecione uma localidade!', 'warning');
+    return;
+  }
+
+  document.getElementById('Log').innerHTML = localidade.replace(/\n/g, '<br>');
+  mostrarToast('✅ Log gerado!', 'success');
+};
+</script>
+
+</body>
+</html>
