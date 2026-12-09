@@ -1,125 +1,107 @@
-# 📋 Fraseologia
+# Fraseologia
 
-**Gerador de logs padronizados para atendimento de Field Service** — construído com HTML, CSS e JavaScript puro, sem frameworks e sem build.
+**Ferramenta web para padronização e otimização de registros de atendimento de TI.**
 
 ![Status do Projeto](https://img.shields.io/badge/status-vers%C3%A3o%20est%C3%A1vel-brightgreen)
+![Tecnologias](https://img.shields.io/badge/tecnologias-HTML%20%7C%20CSS%20%7C%20JavaScript-blue)
+![Deploy](https://img.shields.io/badge/deploy-Vercel-black)
+
+**Acesse a aplicação:** [fraseologiapublica.vercel.app](https://fraseologiapublica.vercel.app/)
 
 ---
 
-## 🚀 Sobre o projeto
+## Sobre o projeto
 
-O **Fraseologia** é uma ferramenta independente criada para otimizar o dia a dia de equipes de suporte e Field Service. Em vez de escrever manualmente cada registro de atendimento (log), o técnico escolhe o template da situação, preenche os campos e o sistema gera automaticamente o texto padronizado, pronto para ser copiado e colado no chamado.
+O **Fraseologia** é uma aplicação web independente desenvolvida para facilitar a rotina de profissionais de suporte técnico e Field Service, centralizando textos padronizados utilizados na elaboração de registros de atendimento.
 
-O projeto nasceu de uma necessidade operacional concreta: eliminar variações de escrita entre analistas, evitar erros de digitação, garantir que procedimentos importantes não sejam esquecidos e reduzir o tempo gasto registrando cada atendimento.
+A ideia surgiu a partir da identificação de uma necessidade operacional: a utilização recorrente de textos semelhantes durante o registro de incidentes e solicitações, que muitas vezes exigia tempo adicional para elaboração, consulta e organização das informações.
 
-**Proposta:** padronização, agilidade e menos retrabalho no registro de chamados.
+A proposta foi desenvolver uma ferramenta simples, leve e intuitiva, capaz de centralizar esses conteúdos em um único ambiente, permitindo que o profissional selecione a situação desejada, preencha as informações necessárias e gere automaticamente um texto pronto para utilização.
 
----
+A simplicidade da aplicação foi uma decisão de projeto. O objetivo não era criar um sistema complexo, mas entregar uma solução funcional, de fácil utilização e que realmente contribuísse para a produtividade da equipe.
 
-## ✨ Funcionalidades
-
-- ✅ **Página inicial** com menu em blocos (grid de acesso rápido aos templates)
-- ✅ **15 templates** para diferentes cenários de atendimento:
-  - Início de Atendimento, Tentativa de Contato, Agendamento
-  - Pendente Usuário, Pendente Fornecedor, Pendente Estoque
-  - Deploy Terceiro, Substituição de Computador/Periféricos
-  - Solicitação de Computador, Solicitação de Periféricos
-  - Devolução para Estoque, Encerramento, Cancelamento
-  - Endereço e CNPJ
-- ✅ **Gerador de senha** com fluxo de reset: usuário do colaborador + técnico
-  responsável (lista editável) e resultado pronto no formato do chamado
-  (`USUARIO - SENHA GERADA - TEC RESPONSAVEL`)
-- ✅ **Modo Claro / Escuro** com persistência local e **sem piscada** entre páginas
-- ✅ **Validação de campos obrigatórios** antes de gerar o log
-- ✅ **Menu ativo** com destaque visual da página atual
-- ✅ **Atalhos de teclado:**
-  - `Ctrl + Enter` — gerar o log
-  - `Ctrl + C` — copiar o resultado (quando nada estiver selecionado)
-  - `Ctrl + L` — limpar o formulário
-- ✅ **Copiar log com um clique** (com fallback para navegadores sem Clipboard API)
-- ✅ **Responsivo** — funciona em desktop e mobile (testado até 375 px)
-- ✅ **Header e footer compartilhados** — o menu é definido uma única vez
-  (`components/header.html`) e refletido em todas as páginas
+**Proposta:** padronização, agilidade e redução de atividades repetitivas no registro de atendimentos.
 
 ---
 
-## 🛠️ Tecnologias
+## Funcionalidades
 
-| Camada | Escolha |
+- Página inicial com menu organizado em blocos para acesso rápido aos templates.
+- Templates para diferentes cenários de atendimento.
+- Geração de textos padronizados a partir das informações preenchidas.
+- Campos personalizados para inclusão de observações.
+- Gerador de senha com fluxo de preenchimento e geração de registros.
+- Modo claro e escuro, com persistência da preferência do usuário.
+- Validação de campos obrigatórios antes da geração dos registros.
+- Destaque visual da página atualmente selecionada.
+- Atalhos de teclado:
+  - `Ctrl + Enter` — gerar o registro.
+  - `Ctrl + C` — copiar o resultado (quando nada estiver selecionado).
+  - `Ctrl + L` — limpar o formulário.
+- Cópia dos registros com um clique.
+- Interface responsiva, adaptada para desktop e dispositivos móveis.
+- Componentes compartilhados para padronização do cabeçalho e rodapé.
+
+---
+
+## Tecnologias utilizadas
+
+| Camada | Tecnologia |
 |---|---|
-| Estrutura | HTML5 estático |
-| Estilo | CSS3 (variáveis CSS, tema claro/escuro, responsividade) |
-| Comportamento | JavaScript puro (Vanilla) |
-| Persistência | `localStorage` (tema, lista de técnicos) |
-| Build | Nenhum — a aplicação é 100% estática |
+| Estrutura | HTML5 |
+| Estilização | CSS3 |
+| Comportamento | JavaScript (Vanilla JS) |
+| Persistência local | localStorage |
+| Hospedagem | Vercel |
+| Controle de versão | Git e GitHub |
 
-Não há dependências externas, framesworks, banco de dados ou backend: qualquer hospedagem de arquivos estáticos serve para rodar o projeto.
-
----
-
-## ⚙️ Como executar
-
-### Localmente
-
-1. Clone o repositório:
-
-   ```bash
-   git clone https://github.com/gustavobroio/fraseologia.git
-   cd fraseologia
-   ```
-
-2. Sirva os arquivos com qualquer servidor estático, por exemplo:
-
-   ```bash
-   python3 -m http.server 8000
-   ```
-
-3. Acesse `http://localhost:8000` no navegador.
-
-> 💡 Observação: abrir o `index.html` direto do disco (`file://`) também
-> funciona — como o navegador bloqueia `fetch` nesse protocolo, o header e o
-> rodapé são injetados a partir de uma cópia embutida em `components.js`
-> (o menu aparece normalmente). Ainda assim, servir via HTTP mostra o site
-> exatamente como publicado (GitHub Pages/Vercel lêem `components/header.html`).
-
-### Publicação
-
-Por ser um site estático, qualquer uma das opções abaixo funciona sem configuração adicional:
-
-- **GitHub Pages** — Settings → Pages → Deploy from branch → branch `main`, pasta raiz
-- **Vercel / Netlify** — importar o repositório e publicar (nenhum build step necessário)
+O projeto utiliza tecnologias nativas da web, sem frameworks ou ferramentas de build. Sua estrutura estática permite publicação em diferentes serviços de hospedagem.
 
 ---
 
-## 🗂️ Estrutura do projeto
+## Publicação
+
+A aplicação está hospedada na Vercel e pode ser acessada publicamente.
+
+**[Acessar Fraseologia](https://fraseologiapublica.vercel.app/)**
+
+---
+
+## Estrutura do projeto
 
 ```text
 fraseologia/
-├── assets/images/        # favicon.ico do projeto
-├── components/           # header e footer compartilhados (única fonte do menu)
-├── css/style.css         # estilos (claro + escuro)
+├── assets/
+│   └── images/
+├── components/
+│   ├── header.html
+│   └── footer.html
+├── css/
+│   └── style.css
 ├── js/
-│   ├── theme.js          # tema anti-flash (incluído no <head> de cada página)
-│   ├── main.js           # funções globais (toggle, toasts, atalhos, validação)
-│   └── components.js     # carrega header/footer em qualquer página
-├── pages/                # 15 templates de fraseologia + gerador de senha
-├── index.html            # página inicial
-├── Documentação.md       # documento de evolução e roadmap do projeto
-├── CHANGES.md            # changelog das versões
-├── LICENSE               # licença MIT
+│   ├── theme.js
+│   ├── main.js
+│   └── components.js
+├── pages/
+│   └── páginas dos templates
+├── index.html
+├── Documentação.md
+├── CHANGES.md
+├── LICENSE
 └── .gitignore
 ```
 
 ---
 
-## 📚 Documentação complementar
+## Documentação complementar
 
-- [`Documentação.md`](Documentação.md) — objetivos, arquitetura, problemas conhecidos e roadmap de evolução
-- [`CHANGES.md`](CHANGES.md) — histórico de alterações por versão
+- [Documentação.md](Documentação.md) — informações sobre o desenvolvimento, arquitetura e evolução do projeto.
+- [CHANGES.md](CHANGES.md) — histórico de alterações e atualizações.
 
 ---
 
-## 🧑‍💻 Autor
+## Autor
 
-**Gustavo Broio** — [@gustavobroio](https://github.com/gustavobroio)
+**Gustavo Broio**
 
+GitHub: [@gustavobroio](https://github.com/gustavobroio)
