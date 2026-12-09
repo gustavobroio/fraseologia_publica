@@ -123,8 +123,3 @@ fraseologia/
 
 **Gustavo Broio** — [@gustavobroio](https://github.com/gustavobroio)
 
----
-
-## 📄 Licença
-
-Este projeto está licenciado sob a [Licença MIT](LICENSE).
